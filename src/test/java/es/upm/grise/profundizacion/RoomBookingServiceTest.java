@@ -25,18 +25,21 @@ class RoomBookingServiceTest {
         rbs = new RoomBookingService(sch, wtlst);
     }
 
+    // test identificado en el diagrama como NullValues
     @Test           // Test request = null      Solicitud de una lista valida con una solicitud nula
     void testAssignRoomNullValues() throws Exception {
         LinkedList<Room> rlst = new LinkedList<Room>();
         assertThrows(NullPointerException.class, () -> rbs.assignRoom(null, rlst));
     }
 
+    // test identificado en el diagrama como NullValues2
     @Test           // Test room list = null   
     void testAssignRoomNullValues2() throws Exception {
         BookingRequest rqst = new BookingRequest("id", "timeSlot", 20, true);
         assertThrows(NullPointerException.class, () -> rbs.assignRoom(rqst, null));
     }
 
+    // test identificado en el diagrama como IncorrectValues
     @Test           // Test attendees < 1       Solicitud de 0 asistentes con los demas datos validos
     void testAssignRoomIncorrectValues() throws Exception {
         LinkedList<Room> rlst = new LinkedList<Room>();
@@ -44,6 +47,7 @@ class RoomBookingServiceTest {
         assertThrows(IllegalArgumentException.class, () -> rbs.assignRoom(rqst, rlst));
     }
 
+    // test identificado en el diagrama como IncorrectValues2
     @Test           // Test id = null
     void testAssignRoomIncorrectValues2() throws Exception {
         LinkedList<Room> rlst = new LinkedList<Room>();
@@ -51,6 +55,7 @@ class RoomBookingServiceTest {
         assertThrows(IllegalArgumentException.class, () -> rbs.assignRoom(rqst, rlst));
     }
 
+    // test identificado en el diagrama como IncorrectValues3
     @Test           // Test timeSlot = null
     void testAssignRoomIncorrectValues3() throws Exception {
         LinkedList<Room> rlst = new LinkedList<Room>();
@@ -58,6 +63,7 @@ class RoomBookingServiceTest {
         assertThrows(IllegalArgumentException.class, () -> rbs.assignRoom(rqst, rlst));
     }
 
+    // test identificado en el diagrama como IncorrectValues4
     @Test           // Test id empty
     void testAssignRoomIncorrectValues4() throws Exception {
         LinkedList<Room> rlst = new LinkedList<Room>();
@@ -65,6 +71,7 @@ class RoomBookingServiceTest {
         assertThrows(IllegalArgumentException.class, () -> rbs.assignRoom(rqst, rlst));
     }
 
+    // test identificado en el diagrama como IncorrectValues5
     @Test           // Test timeSlot empty
     void testAssignRoomIncorrectValues5() throws Exception {
         LinkedList<Room> rlst = new LinkedList<Room>();
@@ -72,6 +79,7 @@ class RoomBookingServiceTest {
         assertThrows(IllegalArgumentException.class, () -> rbs.assignRoom(rqst, rlst));
     }
 
+    // test identificado en el diagrama como IncorrectValues6
     @Test           // Test id only spaces
     void testAssignRoomIncorrectValues6() throws Exception {
         LinkedList<Room> rlst = new LinkedList<Room>();
@@ -79,6 +87,7 @@ class RoomBookingServiceTest {
         assertThrows(IllegalArgumentException.class, () -> rbs.assignRoom(rqst, rlst));
     }
 
+    // test identificado en el diagrama como IncorrectValues7
     @Test           // Test timeSlot only spaces
     void testAssignRoomIncorrectValues7() throws Exception {
         LinkedList<Room> rlst = new LinkedList<Room>();
@@ -86,6 +95,7 @@ class RoomBookingServiceTest {
         assertThrows(IllegalArgumentException.class, () -> rbs.assignRoom(rqst, rlst));
     }
 
+    // test identificado en el diagrama como Booked
     @Test           // Test Booked
     void testAssignRoomBooked() throws Exception {
         LinkedList<Room> rlst = new LinkedList<Room>();
@@ -98,6 +108,7 @@ class RoomBookingServiceTest {
         verify(sch, atLeastOnce()).reserve("id_room1", "timeSlot", "id_booking1");
     }
 
+    // test identificado en el diagrama como Waitlisted
     @Test           // Test Waitlisted
     void testAssignRoomWaitlisted() throws Exception {
         LinkedList<Room> rlst = new LinkedList<Room>();
@@ -111,6 +122,7 @@ class RoomBookingServiceTest {
         verify(wtlst, atLeastOnce()).add("id_booking1", "timeSlot", 1);
     }
 
+    // test identificado en el diagrama como Unavailable
     @Test           // Test Unavailable
     void testAssignRoomUnavailable() throws Exception {
         LinkedList<Room> rlst = new LinkedList<Room>();
